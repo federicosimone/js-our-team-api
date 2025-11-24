@@ -63,13 +63,32 @@ axios.get('https://boolean-teachers.github.io/mock/api/members/').then(risposta 
 
     const teamMembers = risposta.data ;
     console.log(teamMembers) ;
-    teamMembers.forEach(teamMember => {
-        let img = teamMember.img ;
-        let name = teamMember.name ;
-        let role = teamMember.role ;
-        
-       return console.log(img , name , role) ;
-    });
-    
-    
+
+   
+
+const listElement = document.querySelector(".team-member")
+
+let listHTML = "";
+
+for (i=0 ; i<teamMembers.length; i++) {
+    const teamMember = teamMembers[i] ;
+
+    console.log
+
+    const htmlElement = `<div class="card" style="width: 18rem;">
+                                <img src="${teamMember.img}" class="card-img-top" alt="${teamMember.name}">
+                                <div class="card-body">
+                                    <h5 class="card-title">${teamMember.name}</h5>
+                                    <p class="card-text">${teamMember.role}</p>
+                                </div>
+                            </div>`;
+
+  listHTML += htmlElement ;
+
+  console.log(teamMember) ;
+} ;
+    listElement.innerHTML= listHTML ;
 }) ;
+    
+    
+
