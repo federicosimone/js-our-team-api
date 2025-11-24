@@ -1,79 +1,19 @@
-/*const teamMembers = [
- {
-    name: "Marco Bianchi",
-    role: "Designer",
-    email: "marcobianchi@team.com",
-    img: "img/male1.png"
-  },
-  {
-    name: "Laura Rossi",
-    role: "Front-end Developer",
-    email: "laurarossi@team.com",
-    img: "img/female1.png"
-  },
-  {
-    name: "Giorgio Verdi",
-    role: "Back-end Developer",
-    email: "giorgioverdi@team.com",
-    img: "img/male2.png"
-  },
-  {
-    name: "Marta Ipsum",
-    role: "SEO Specialist",
-    email: "martarossi@team.com",
-    img: "img/female2.png"
-  },
-  {
-    name: "Roberto Lorem",
-    role: "SEO Specialist",
-    email: "robertolorem@team.com",
-    img: "img/male3.png"
-  },
-  {
-    name: "Daniela Amet",
-    role: "Analyst",
-    email: "danielaamet@team.com",
-    img: "img/female3.png"
-  }
-];
-
-const listElement = document.querySelector(".team-member")
-
-let listHTML = "";
-
-/*for (i=0 ; i<teamMembers.length; i++) {
-  const teamMember = teamMembers[i] ;
-
-  const htmlElement = `<div class="card" style="width: 18rem;">
-                          <img src="${teamMember.img}" class="card-img-top" alt="${teamMember.name}">
-                            <div class="card-body">
-                              <h5 class="card-title">${teamMember.name}</h5>
-                              <p class="card-text">${teamMember.role}</p>
-                            </div>
-                       </div>`;
-
-  listHTML += htmlElement ;
-
-  console.log(teamMember)
-}*/
-
-//listElement.innerHTML= listHTML*/
+//recupero i dati dal server
 
 axios.get('https://boolean-teachers.github.io/mock/api/members/').then(risposta =>{
 
-    const teamMembers = risposta.data ;
+    const teamMembers = risposta.data ; //trovo l'array di oggetti e lo contollo in console
     console.log(teamMembers) ;
 
-   
+   //richiamo l'elemento dalla pagina
 
 const listElement = document.querySelector(".team-member")
 
-let listHTML = "";
+let listHTML = "";      //dichiaro la variabile vuota 
 
-for (i=0 ; i<teamMembers.length; i++) {
+for (i=0 ; i<teamMembers.length; i++) {  //avvio il ciclo for che per ogni elemento dell'array
     const teamMember = teamMembers[i] ;
-
-    console.log
+    console.log(teamMember) ;   // controllo il singolo membro
 
     const htmlElement = `<div class="card" style="width: 18rem;">
                                 <img src="${teamMember.img}" class="card-img-top" alt="${teamMember.name}">
@@ -81,9 +21,11 @@ for (i=0 ; i<teamMembers.length; i++) {
                                     <h5 class="card-title">${teamMember.name}</h5>
                                     <p class="card-text">${teamMember.role}</p>
                                 </div>
-                            </div>`;
+                            </div>`;   //spezzone di codice 
 
-  listHTML += htmlElement ;
+  listHTML += htmlElement ;  /*concatenazione della stringa vuota del contenuto vero e proprio dove listHTML
+                                mi serve per riempirla del contenuto "htmlElement", e sarà quella che utilizzerò con 
+                                l'innerHTML*/
 
   console.log(teamMember) ;
 } ;
