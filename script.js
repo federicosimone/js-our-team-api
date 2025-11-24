@@ -1,4 +1,4 @@
-const teamMembers = [
+/*const teamMembers = [
  {
     name: "Marco Bianchi",
     role: "Designer",
@@ -41,7 +41,7 @@ const listElement = document.querySelector(".team-member")
 
 let listHTML = "";
 
-for (i=0 ; i<teamMembers.length; i++) {
+/*for (i=0 ; i<teamMembers.length; i++) {
   const teamMember = teamMembers[i] ;
 
   const htmlElement = `<div class="card" style="width: 18rem;">
@@ -55,6 +55,21 @@ for (i=0 ; i<teamMembers.length; i++) {
   listHTML += htmlElement ;
 
   console.log(teamMember)
-}
+}*/
 
-listElement.innerHTML= listHTML
+//listElement.innerHTML= listHTML*/
+
+axios.get('https://boolean-teachers.github.io/mock/api/members/').then(risposta =>{
+
+    const teamMembers = risposta.data ;
+    console.log(teamMembers) ;
+    teamMembers.forEach(teamMember => {
+        let img = teamMember.img ;
+        let name = teamMember.name ;
+        let role = teamMember.role ;
+        
+       return console.log(img , name , role) ;
+    });
+    
+    
+}) ;
