@@ -1,0 +1,8 @@
+.gap {
+    margin: 1rem;
+	width: calc(100% / 3 - 2rem);
+	min-height: 100px;
+	display: flex;
+    padding: 10px;
+	line-height: calc(80px / 3);
+}

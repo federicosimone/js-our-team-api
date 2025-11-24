@@ -29,7 +29,7 @@ for (i=0 ; i<teamMembers.length; i++) {  //avvio il ciclo for che per ogni eleme
 
   console.log(teamMember) ;
 } ;
-    listElement.innerHTML= listHTML ;
+    listElement.innerHTML= listHTML ; // stampa in pagina dove vado a innestare l'HTML (listHTML)
 }) ;
     
     
